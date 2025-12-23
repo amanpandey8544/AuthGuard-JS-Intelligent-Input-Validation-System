@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Validation Website</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: white;
+        width: 350px;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #667eea;
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #5a67d8;
+    }
+
+    .message {
+        margin-top: 15px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .error {
+        color: red;
+    }
+
+    .success {
+        color: green;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Register</h2>
+
+    <input type="text" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+    <input type="text" id="mobile" placeholder="Enter Mobile Number">
+
+    <button onclick="validate()">Submit</button>
+
+    <div id="msg" class="message"></div>
+</div>
+
+<script>
+function validate() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let mobile = document.getElementById("mobile").value;
+    let msg = document.getElementById("msg");
+
+    msg.className = "message error";
+
+    // EMAIL VALIDATION
+    let atPos = email.indexOf("@");
+    let dotPos = email.lastIndexOf(".");
+
+    if (atPos <= 0 || dotPos <= atPos + 1 || dotPos === email.length - 1) {
+        msg.innerText = "Invalid Email Format";
+        return;
+    }
+
+    // PASSWORD VALIDATION
+    let upper = false, lower = false, digit = false, special = false;
+
+    if (password.length < 8) {
+        msg.innerText = "Password must be at least 8 characters";
+        return;
+    }
+
+    for (let i = 0; i < password.length; i++) {
+        let c = password.charCodeAt(i);
+
+        if (c >= 65 && c <= 90) upper = true;
+        else if (c >= 97 && c <= 122) lower = true;
+        else if (c >= 48 && c <= 57) digit = true;
+        else special = true;
+    }
+
+    if (!(upper && lower && digit && special)) {
+        msg.innerText = "Password must contain Upper, Lower, Digit & Special character";
+        return;
+    }
+
+    // MOBILE VALIDATION
+    if (mobile.length !== 10 || mobile[0] < '6' || mobile[0] > '9') {
+        msg.innerText = "Invalid Mobile Number";
+        return;
+    }
+
+    for (let i = 0; i < mobile.length; i++) {
+        if (mobile[i] < '0' || mobile[i] > '9') {
+            msg.innerText = "Mobile must contain only digits";
+            return;
+        }
+    }
+
+    msg.className = "message success";
+    msg.innerText = "✅ Registration Successful";
+}
+</script>
+
+</body>
+</html>
